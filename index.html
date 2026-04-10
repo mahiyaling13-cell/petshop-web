@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetShop Colombia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#f4f6fb;
+}
+
+header{
+background:linear-gradient(135deg,#ff6b6b,#ff9f43);
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.hero{
+height:280px;
+background:url('https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?q=80&w=1200') center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:30px;
+text-align:center;
+}
+
+.section{
+padding:40px;
+max-width:1100px;
+margin:auto;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:8px;
+}
+
+button{
+background:#ff6b6b;
+color:white;
+border:none;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.cart{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+}
+
+.shipping{
+background:#4facfe;
+color:white;
+padding:20px;
+border-radius:10px;
+}
+
+.shipping select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:5px;
+border:none;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:5px;
+border:1px solid #ddd;
+}
+
+.contact-box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+footer{
+background:#333;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>PetShop Colombia</h2>
+<div>
+🛒 Carrito: <span id="contador">0</span>
+</div>
+</header>
+
+<section class="hero">
+Todo para el cuidado de tus mascotas
+</section>
+
+<section class="section">
+<h2>Productos</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e">
+<h3>Comida Perro</h3>
+<p>$50.000</p>
+<button onclick="agregar('Comida Perro',50000)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987">
+<h3>Juguete Gato</h3>
+<p>$25.000</p>
+<button onclick="agregar('Juguete Gato',25000)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36">
+<h3>Cama Mascota</h3>
+<p>$80.000</p>
+<button onclick="agregar('Cama Mascota',80000)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1">
+<h3>Collar</h3>
+<p>$20.000</p>
+<button onclick="agregar('Collar',20000)">Agregar</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h3>Carrito de Compras</h3>
+<ul id="lista"></ul>
+
+<h4>Subtotal: $<span id="subtotal">0</span></h4>
+<h4>Envío: $<span id="envio">0</span></h4>
+<h3>Total: $<span id="total">0</span></h3>
+</div>
+
+</section>
+
+<section class="section">
+<h2>Calcular Envío</h2>
+
+<div class="shipping">
+<select id="ciudad">
+<option value="">Seleccionar ciudad</option>
+<option value="8000">Bogotá</option>
+<option value="9000">Medellín</option>
+<option value="9000">Cali</option>
+<option value="10000">Barranquilla</option>
+<option value="12000">Pasto</option>
+<option value="15000">Otras ciudades</option>
+</select>
+
+<button onclick="calcularEnvio()">Calcular envío</button>
+</div>
+
+</section>
+
+<section class="section">
+<h2>Suscripción</h2>
+
+<input type="email" id="correo" placeholder="Tu correo">
+<button onclick="suscribir()">Suscribirse</button>
+
+</section>
+
+<section class="section">
+<h2>Contacto</h2>
+
+<div class="contact-box">
+
+<input type="text" placeholder="Nombre">
+<input type="email" placeholder="Correo">
+<textarea placeholder="Mensaje"></textarea>
+
+<button onclick="enviar()">Enviar mensaje</button>
+
+<br><br>
+
+<h3>Información de contacto</h3>
+<p>📍 Pasto, Colombia</p>
+<p>📞 +57 300 123 4567</p>
+<p>📧 contacto@petshop.com</p>
+<p>🕒 Lunes a Sábado 8am - 6pm</p>
+
+</div>
+
+</section>
+
+<footer>
+PetShop Colombia 2026 - Página creada con IA
+</footer>
+
+<script>
+
+let contador=0
+let subtotal=0
+let envio=0
+
+function agregar(nombre,precio){
+contador++
+subtotal+=precio
+
+document.getElementById("contador").innerText=contador
+document.getElementById("subtotal").innerText=subtotal
+
+let item=document.createElement("li")
+item.innerText=nombre+" - $"+precio
+
+document.getElementById("lista").appendChild(item)
+
+actualizarTotal()
+}
+
+function calcularEnvio(){
+let ciudad=document.getElementById("ciudad").value
+
+if(ciudad==""){
+alert("Selecciona ciudad")
+return
+}
+
+envio=parseInt(ciudad)
+
+document.getElementById("envio").innerText=envio
+
+actualizarTotal()
+}
+
+function actualizarTotal(){
+let total=subtotal+envio
+document.getElementById("total").innerText=total
+}
+
+function suscribir(){
+let correo=document.getElementById("correo").value
+
+if(correo==""){
+alert("Ingresa tu correo")
+}else{
+alert("Suscripción exitosa")
+}
+}
+
+function enviar(){
+alert("Mensaje enviado correctamente")
+}
+
+</script>
+
+</body>
+</html>
